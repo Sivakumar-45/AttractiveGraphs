@@ -1,0 +1,20 @@
+name: AttractiveGraphs
+options:
+  bundleIdPrefix: com.super60
+targets:
+  AttractiveGraphs:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: AttractiveGraphs
+    info:
+      path: AttractiveGraphs/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
