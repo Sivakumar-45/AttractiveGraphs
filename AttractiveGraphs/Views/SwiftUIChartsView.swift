@@ -5,7 +5,6 @@ struct SwiftUIChartsView: View {
     let sampleData: [ChartDataPoint]
     let bubbleData: [ChartDataPoint]
     let heatmapData: [ChartDataPoint]
-
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
@@ -13,7 +12,7 @@ struct SwiftUIChartsView: View {
                     Chart(sampleData) { point in
                         BarMark(
                             x: .value("Day", point.label),
-                            y: .value("Value", point.value)
+                            y: .value("Value", Double(point.value))
                         )
                         .foregroundStyle(Color.blue.gradient)
                         .annotation(position: .top) {
@@ -29,7 +28,7 @@ struct SwiftUIChartsView: View {
                     Chart(sampleData) { point in
                         LineMark(
                             x: .value("Day", point.label),
-                            y: .value("Value", point.value)
+                            y: .value("Value", Double(point.value))
                         )
                         .symbol(Circle())
                         .foregroundStyle(Color.red.gradient)
@@ -45,13 +44,13 @@ struct SwiftUIChartsView: View {
                     Chart(sampleData) { point in
                         AreaMark(
                             x: .value("Day", point.label),
-                            y: .value("Value", point.value)
+                            y: .value("Value", Double(point.value))
                         )
                         .foregroundStyle(Color.indigo.opacity(0.3).gradient)
 
                         LineMark(
                             x: .value("Day", point.label),
-                            y: .value("Value", point.value)
+                            y: .value("Value", Double(point.value))
                         )
                         .symbol(Circle())
                         .foregroundStyle(Color.indigo)
@@ -63,9 +62,9 @@ struct SwiftUIChartsView: View {
                     Chart(bubbleData) { point in
                         PointMark(
                             x: .value("ID", point.label),
-                            y: .value("Value", point.value)
+                            y: .value("Value", Double(point.value))
                         )
-                        .symbolSize(point.secondaryValue != nil ? (point.secondaryValue! * 10) : 100)
+                        .symbolSize(point.secondaryValue != nil ? Double(point.secondaryValue! * 10) : 100)
                         .foregroundStyle(Color.purple.gradient)
                     }
                     .frame(height: 200)
