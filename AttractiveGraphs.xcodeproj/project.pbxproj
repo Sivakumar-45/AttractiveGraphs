@@ -10,6 +10,7 @@
 		02F9693A41B43C0CC671EF4C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F7484E9353127536D2CB612 /* SceneDelegate.swift */; };
 		157961F09C25C76AC5162A5C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA7502BF9F034A50571A4344 /* AppDelegate.swift */; };
 		1E7618359EC5B9B7307E57B4 /* DashboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FA8246148B8CBF80FE239CB /* DashboardViewController.swift */; };
+		218C2A46B58DCCDC562C6C17 /* SwiftUIChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F28ABCDCADE61334AED113D /* SwiftUIChartsView.swift */; };
 		2C2C9BC79183E6268652432A /* SpecialtyCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2258D82F2DE3A832AFF5446B /* SpecialtyCharts.swift */; };
 		3C69275A72CAE1732A45D981 /* LineChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4487A16144EBC4535C33572E /* LineChartView.swift */; };
 		58957E9B30887DF5550758B5 /* ChartData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62FEDB8D29EDCD63777E6415 /* ChartData.swift */; };
@@ -30,6 +31,7 @@
 		62FEDB8D29EDCD63777E6415 /* ChartData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartData.swift; sourceTree = "<group>"; };
 		63B82A1C9D2FF88FE07147C9 /* PieChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieChartView.swift; sourceTree = "<group>"; };
 		6FA8246148B8CBF80FE239CB /* DashboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewController.swift; sourceTree = "<group>"; };
+		8F28ABCDCADE61334AED113D /* SwiftUIChartsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUIChartsView.swift; sourceTree = "<group>"; };
 		DFCE504F09D899F8ED374099 /* BaseChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseChartView.swift; sourceTree = "<group>"; };
 		EA7502BF9F034A50571A4344 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -89,6 +91,7 @@
 				63B82A1C9D2FF88FE07147C9 /* PieChartView.swift */,
 				298E0273CF3EEA383EE0ADF0 /* ScatterChartView.swift */,
 				2258D82F2DE3A832AFF5446B /* SpecialtyCharts.swift */,
+				8F28ABCDCADE61334AED113D /* SwiftUIChartsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -158,6 +161,7 @@
 				A21323B229C08EC9CBD6F044 /* ScatterChartView.swift in Sources */,
 				02F9693A41B43C0CC671EF4C /* SceneDelegate.swift in Sources */,
 				2C2C9BC79183E6268652432A /* SpecialtyCharts.swift in Sources */,
+				218C2A46B58DCCDC562C6C17 /* SwiftUIChartsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

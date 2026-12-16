@@ -1,6 +1,7 @@
 import UIKit
 
-struct ChartDataPoint {
+struct ChartDataPoint: Identifiable {
+    let id = UUID()
     let label: String
     let value: CGFloat
     let secondaryValue: CGFloat?

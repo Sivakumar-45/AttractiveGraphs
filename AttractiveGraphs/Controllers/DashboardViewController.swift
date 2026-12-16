@@ -1,9 +1,17 @@
 import UIKit
+import SwiftUI
 
 class DashboardViewController: UIViewController {
-    let scrollView = UIScrollView()
-    let stackView = UIStackView()
+    let segmentedControl = UISegmentedControl(items: ["UIKit Graphs", "SwiftUI Graphs"])
 
+    // Container for UIKit charts
+    let uikitScrollView = UIScrollView()
+    let uikitStackView = UIStackView()
+
+    // Container for SwiftUI charts
+    var swiftUIHost: UIHostingController<SwiftUIChartsView>!
+
+    // Master Sample Data
     let sampleData = [
         ChartDataPoint(label: "Mon", value: 30),
         ChartDataPoint(label: "Tue", value: 70),
@@ -13,11 +21,11 @@ class DashboardViewController: UIViewController {
     ]
 
     let bubbleData = [
-        ChartDataPoint(label: "1", value: 20, secondaryValue: 15),
-        ChartDataPoint(label: "2", value: 80, secondaryValue: 30),
-        ChartDataPoint(label: "3", value: 40, secondaryValue: 10),
-        ChartDataPoint(label: "4", value: 90, secondaryValue: 25),
-        ChartDataPoint(label: "5", value: 50, secondaryValue: 20)
+        ChartDataPoint(label: "1", value: 20, secondaryValue: 1.5),
+        ChartDataPoint(label: "2", value: 80, secondaryValue: 3.0),
+        ChartDataPoint(label: "3", value: 40, secondaryValue: 1.0),
+        ChartDataPoint(label: "4", value: 90, secondaryValue: 2.5),
+        ChartDataPoint(label: "5", value: 50, secondaryValue: 2.0)
     ]
 
     let heatmapData = (0..<12).map { ChartDataPoint(label: "\($0)", value: CGFloat.random(in: 10...100)) }
@@ -27,35 +35,77 @@ class DashboardViewController: UIViewController {
         title = "Attractive Graphs"
         view.backgroundColor = .systemGroupedBackground
 
-        setupLayout()
-        addCharts()
+        setupSegmentedControl()
+        setupUIKitLayout()
+        setupSwiftUILayout()
+
+        addUIKitCharts()
+        updateVisibility() // Display chosen segment
     }
 
-    func setupLayout() {
-        view.addSubview(scrollView)
-        scrollView.translatesAutoresizingMaskIntoConstraints = false
+    func setupSegmentedControl() {
+        segmentedControl.selectedSegmentIndex = 0
+        segmentedControl.addTarget(self, action: #selector(segmentChanged), for: .valueChanged)
+        navigationItem.titleView = segmentedControl
+    }
+
+    @objc func segmentChanged() {
+        updateVisibility()
+    }
+
+    func updateVisibility() {
+        let isUIKit = segmentedControl.selectedSegmentIndex == 0
+        uikitScrollView.isHidden = !isUIKit
+        swiftUIHost.view.isHidden = isUIKit
+    }
+
+    // MARK: - UIKit Layout
+    func setupUIKitLayout() {
+        view.addSubview(uikitScrollView)
+        uikitScrollView.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.topAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+            uikitScrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            uikitScrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            uikitScrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            uikitScrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         ])
 
-        scrollView.addSubview(stackView)
-        stackView.axis = .vertical
-        stackView.spacing = 24
-        stackView.translatesAutoresizingMaskIntoConstraints = false
+        uikitScrollView.addSubview(uikitStackView)
+        uikitStackView.axis = .vertical
+        uikitStackView.spacing = 24
+        uikitStackView.translatesAutoresizingMaskIntoConstraints = false
 
         NSLayoutConstraint.activate([
-            stackView.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: 20),
-            stackView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: -20),
-            stackView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 20),
-            stackView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor, constant: -20),
-            stackView.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -40)
+            uikitStackView.topAnchor.constraint(equalTo: uikitScrollView.topAnchor, constant: 20),
+            uikitStackView.bottomAnchor.constraint(equalTo: uikitScrollView.bottomAnchor, constant: -20),
+            uikitStackView.leadingAnchor.constraint(equalTo: uikitScrollView.leadingAnchor, constant: 20),
+            uikitStackView.trailingAnchor.constraint(equalTo: uikitScrollView.trailingAnchor, constant: -20),
+            uikitStackView.widthAnchor.constraint(equalTo: uikitScrollView.widthAnchor, constant: -40)
         ])
     }
 
-    func addCharts() {
+    // MARK: - SwiftUI Layout
+    func setupSwiftUILayout() {
+        let chartsView = SwiftUIChartsView(sampleData: sampleData, bubbleData: bubbleData, heatmapData: heatmapData)
+        swiftUIHost = UIHostingController(rootView: chartsView)
+
+        addChild(swiftUIHost)
+        view.addSubview(swiftUIHost.view)
+        swiftUIHost.view.translatesAutoresizingMaskIntoConstraints = false
+        swiftUIHost.view.backgroundColor = .clear
+
+        NSLayoutConstraint.activate([
+            swiftUIHost.view.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            swiftUIHost.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            swiftUIHost.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            swiftUIHost.view.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        ])
+
+        swiftUIHost.didMove(toParent: self)
+    }
+
+    // MARK: - Add UIKit Charts to Stack
+    func addUIKitCharts() {
         addChartSection(title: "Column / Bar Chart", view: BarChartView(), data: sampleData, color: .systemBlue)
         addChartSection(title: "Line Chart", view: LineChartView(), data: sampleData, color: .systemRed)
 
@@ -89,7 +139,7 @@ class DashboardViewController: UIViewController {
         view.configure(with: data, color: color)
         view.heightAnchor.constraint(equalToConstant: height).isActive = true
 
-        stackView.addArrangedSubview(label)
-        stackView.addArrangedSubview(view)
+        uikitStackView.addArrangedSubview(label)
+        uikitStackView.addArrangedSubview(view)
     }
 }
